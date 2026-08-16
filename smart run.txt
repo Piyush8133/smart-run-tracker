@@ -1,0 +1,283 @@
+import java.util.Scanner;
+
+public class pt_smart {
+
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        // BREAKPOINT 1:
+        // Start the debugger here and inspect the program flow.
+        System.out.println("====================================");
+        System.out.println("       SMART RUN CREATION SYSTEM");
+        System.out.println("====================================");
+
+        System.out.print("Enter your name: ");
+        String name = sc.nextLine();
+
+        // BREAKPOINT 2:
+        // Check the value stored in 'name'
+        int age = getInteger("Enter your age: ");
+
+        // BREAKPOINT 3:
+        // Check the value of 'age'
+        double weight = getDouble("Enter your weight (kg): ");
+
+        // BREAKPOINT 4:
+        // Check the value of 'weight'
+        double height = getDouble("Enter your height (cm): ");
+
+        // BREAKPOINT 5:
+        // Check height before BMI calculation
+
+        System.out.println("\nSelect your running experience:");
+        System.out.println("1. Beginner");
+        System.out.println("2. Intermediate");
+        System.out.println("3. Advanced");
+
+        int level = getChoice("Enter choice: ", 1, 3);
+
+        // BREAKPOINT 6:
+        // Check the value of 'level'
+
+        System.out.println("\nSelect your goal:");
+        System.out.println("1. Improve Fitness");
+        System.out.println("2. Lose Weight");
+        System.out.println("3. Increase Stamina");
+        System.out.println("4. Prepare for 5K");
+
+        int goal = getChoice("Enter goal: ", 1, 4);
+
+        // BREAKPOINT 7:
+        // Check the value of 'goal'
+
+        // ==============================
+        // BMI CALCULATION
+        // ==============================
+
+        double heightMeter = height / 100;
+        double bmi = weight / (heightMeter * heightMeter);
+
+        // BREAKPOINT 8:
+        // Check heightMeter and bmi
+
+        System.out.println("\n====================================");
+        System.out.println("             YOUR PROFILE");
+        System.out.println("====================================");
+
+        System.out.println("Name   : " + name);
+        System.out.println("Age    : " + age);
+        System.out.println("Weight : " + weight + " kg");
+        System.out.println("Height : " + height + " cm");
+        System.out.printf("BMI    : %.2f%n", bmi);
+
+        System.out.println("\nBMI Category:");
+
+        if (bmi < 18.5) {
+            System.out.println("Underweight");
+        } 
+        else if (bmi < 25) {
+            System.out.println("Normal");
+        } 
+        else if (bmi < 30) {
+            System.out.println("Overweight");
+        } 
+        else {
+            System.out.println("Obese");
+        }
+
+        // ==============================
+        // SMART RUN PLAN
+        // ==============================
+
+        System.out.println("\n====================================");
+        System.out.println("          YOUR SMART RUN PLAN");
+        System.out.println("====================================");
+
+        double distance;
+
+        if (level == 1) {
+            distance = 2.0;
+        } 
+        else if (level == 2) {
+            distance = 4.0;
+        } 
+        else {
+            distance = 6.0;
+        }
+
+        // BREAKPOINT 9:
+        // Check the initial distance
+
+        if (goal == 2) {
+            distance += 1.0;
+        } 
+        else if (goal == 3) {
+            distance += 0.5;
+        } 
+        else if (goal == 4) {
+            distance += 1.0;
+        }
+
+        // BREAKPOINT 10:
+        // Check final calculated distance
+
+        System.out.println("\nMonday    : " + distance + " km Easy Run");
+        System.out.println("Tuesday   : Rest / Walking");
+        System.out.println("Wednesday : " + (distance + 0.5) + " km Tempo Run");
+        System.out.println("Thursday  : Rest");
+        System.out.println("Friday    : " + distance + " km Easy Run");
+        System.out.println("Saturday  : Long Run - " + (distance + 2) + " km");
+        System.out.println("Sunday    : Complete Rest");
+
+        // ==============================
+        // RUNNING TRACKER
+        // ==============================
+
+        System.out.println("\n====================================");
+        System.out.println("          RUNNING TRACKER");
+        System.out.println("====================================");
+
+        double actualDistance =
+                getDouble("Enter distance you actually ran today (km): ");
+
+        // BREAKPOINT 11:
+        // Check actualDistance
+
+        double time =
+                getDouble("Enter time taken (minutes): ");
+
+        // BREAKPOINT 12:
+        // Check time
+
+        if (actualDistance <= 0) {
+            System.out.println("Distance must be greater than 0.");
+            return;
+        }
+
+        if (time <= 0) {
+            System.out.println("Time must be greater than 0.");
+            return;
+        }
+
+        double pace = time / actualDistance;
+
+        // BREAKPOINT 13:
+        // Check calculated pace
+
+        System.out.printf("Your average pace: %.2f min/km%n", pace);
+
+        // ==============================
+        // SMART ANALYSIS
+        // ==============================
+
+        System.out.println("\n====================================");
+        System.out.println("          SMART ANALYSIS");
+        System.out.println("====================================");
+
+        if (actualDistance >= distance) {
+            System.out.println(
+                    "Excellent! You completed your planned run."
+            );
+        } 
+        else if (actualDistance >= distance * 0.7) {
+            System.out.println(
+                    "Good job! You are close to your target."
+            );
+        } 
+        else {
+            System.out.println(
+                    "Keep going! Try to gradually increase your distance."
+            );
+        }
+
+        if (pace < 6) {
+            System.out.println("Great running speed!");
+        } 
+        else if (pace < 8) {
+            System.out.println(
+                    "Good pace for endurance training."
+            );
+        } 
+        else {
+            System.out.println(
+                    "Focus on endurance and gradually improve your pace."
+            );
+        }
+
+        System.out.println("\nRemember:");
+        System.out.println(
+                "Warm up before running and increase distance gradually."
+        );
+
+        System.out.println("\n====================================");
+        System.out.println("       THANK YOU FOR USING");
+        System.out.println("          SMART RUN SYSTEM");
+        System.out.println("====================================");
+    }
+
+    // =========================================
+    // SAFE INTEGER INPUT METHOD
+    // =========================================
+
+    static int getInteger(String message) {
+
+        while (true) {
+
+            System.out.print(message);
+
+            if (sc.hasNextInt()) {
+                return sc.nextInt();
+            } 
+            else {
+                System.out.println(
+                        "Invalid input! Please enter a whole number."
+                );
+                sc.next();
+            }
+        }
+    }
+
+    // =========================================
+    // SAFE DOUBLE INPUT METHOD
+    // =========================================
+
+    static double getDouble(String message) {
+
+        while (true) {
+
+            System.out.print(message);
+
+            if (sc.hasNextDouble()) {
+                return sc.nextDouble();
+            } 
+            else {
+                System.out.println(
+                        "Invalid input! Please enter a number."
+                );
+                sc.next();
+            }
+        }
+    }
+
+    // =========================================
+    // SAFE MENU CHOICE METHOD
+    // =========================================
+
+    static int getChoice(String message, int min, int max) {
+
+        while (true) {
+
+            int choice = getInteger(message);
+
+            if (choice >= min && choice <= max) {
+                return choice;
+            }
+
+            System.out.println(
+                    "Please enter a number between "
+                    + min + " and " + max + "."
+            );
+        }
+    }
+}
